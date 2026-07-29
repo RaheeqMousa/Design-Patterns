@@ -43,5 +43,7 @@ public class Main {
             System.out.println("Total Price: " + order.getTotalPrice());
         }
 
+        order2.setStatus(OrderStatus.delivered);
+
     }
 }

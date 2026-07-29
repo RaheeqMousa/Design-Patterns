@@ -1,6 +1,10 @@
 import java.util.ArrayList;
 
-public class Customer {
+//customer is the watcher (the object that wants to know when something changes
+// "when order status change")
+
+public class Customer implements Observer{
+
     private int id;
     private String name;
     private String email;
@@ -48,6 +52,11 @@ public class Customer {
 
     public void removeOrder(Order order){
         orders.remove(order);
+    }
+
+    @Override
+    public void update(String message) {
+        System.out.println("Dear "+name+", you have a notification: "+message);
     }
 
     @Override
