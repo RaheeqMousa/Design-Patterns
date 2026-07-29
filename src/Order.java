@@ -5,11 +5,13 @@ public class Order {
     private Customer customer;
     private int id;
     private static int counter=0;
+    private OrderStatus status;
 
     public Order(Customer customer) {
         this.customer = customer;
         items=new ArrayList<>();
         this.id=++counter;
+        this.status=OrderStatus.pending;
     }
 
     public void addItem(OrderItem orderItem){
@@ -75,10 +77,19 @@ public class Order {
         return price;
     }
 
+    public OrderStatus getStatus() {
+        return status;
+    }
+
+    public void setStatus(OrderStatus status) {
+        this.status = status;
+    }
+
     @Override
     public String toString() {
         return "Order{" +
                 "items=" + items +
+                "status= "+status+
                 ", id=" + id +
                 '}';
     }
