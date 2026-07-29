@@ -35,13 +35,9 @@ public class Main {
         System.out.println(customer);
 
         // Display customer orders
-        System.out.println("Customer Orders:");
+        order1.setPaymentStrategy(new CashPayment());
+        order1.checkout();
 
-        for (Order order : customer.getOrders()) {
-            System.out.println("-------------------");
-            System.out.println(order);
-            System.out.println("Total Price: " + order.getTotalPrice());
-        }
 
     }
 }
