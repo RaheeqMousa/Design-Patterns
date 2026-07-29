@@ -31,17 +31,11 @@ public class Main {
         customer.addOrder(order1);
         customer.addOrder(order2);
 
-        // Display customer information
-        System.out.println(customer);
+        PayPalAPI paypalAPI= new PayPalAPI();
+        PaymentProcessor proc= new PayPalAdapter(paypalAPI);
+        CheckoutService checkoutService=new CheckoutService();
+        checkoutService.checkout(order2, proc);
 
-        // Display customer orders
-        System.out.println("Customer Orders:");
-
-        for (Order order : customer.getOrders()) {
-            System.out.println("-------------------");
-            System.out.println(order);
-            System.out.println("Total Price: " + order.getTotalPrice());
-        }
-
+        System.out.println(order1.getStatus());
     }
 }
