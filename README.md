@@ -14,11 +14,8 @@ class Order {
         if(type.equals("Cash")){
             // cash payment logic
         }
-        else if(type.equals("Card")){
+        else if(type.equals("Credit Card")){
             // card payment logic
-        }
-        else if(type.equals("PayPal")){
-            // paypal payment logic
         }
 
     }
@@ -40,7 +37,7 @@ classDiagram
     class CashPayment {
         +pay(amount) void
     }
-    class CreditCardPayment {
+    class CCPayment {
         +cardNumber string
         +pay(amount) void
     }
