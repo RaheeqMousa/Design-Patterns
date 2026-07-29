@@ -5,13 +5,13 @@ public class Order {
     private Customer customer;
     private int id;
     private static int counter=0;
-    private OrderStatus status;
+    private OrderState status;
 
     public Order(Customer customer) {
         this.customer = customer;
         items=new ArrayList<>();
         this.id=++counter;
-        this.status=OrderStatus.pending;
+        this.status= new PendingState();
     }
 
     public void addItem(OrderItem orderItem){
@@ -77,12 +77,16 @@ public class Order {
         return price;
     }
 
-    public OrderStatus getStatus() {
-        return status;
+    public String getStatus() {
+        return status.getStatus();
     }
 
-    public void setStatus(OrderStatus status) {
+    public void setStatus(OrderState status) {
         this.status = status;
+    }
+
+    public void pay(){
+        status.pay(this);
     }
 
     @Override
