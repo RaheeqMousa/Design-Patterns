@@ -42,5 +42,5 @@ classDiagram
         +pay(amount) void
     }
     PaymentStrategy <|.. CashPayment
-    PaymentStrategy <|.. CreditCardPayment
+    PaymentStrategy <|.. CCPayment
 ```
