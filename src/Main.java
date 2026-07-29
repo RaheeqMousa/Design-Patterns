@@ -12,11 +12,16 @@ public class Main {
         Item mouse = new Item(25, "Wireless Mouse", 8);
         Item iphone = new Item(2500, "iphone 15", 8);
 
+        StorageManager storage= StorageManager.getInstance();
+        storage.addItem(laptop);
+        storage.addItem(iphone);
+        storage.addItem(mouse);
+
         // Create orders
         Order order1 = new Order(customer);
-        OrderItem item1 = new OrderItem(laptop,2);
-        OrderItem item2 = new OrderItem(mouse,3);
-        OrderItem item4 = new OrderItem(mouse,3);
+        OrderItem item1 = new OrderItem(storage.findItem("laptop"),2);
+        OrderItem item2 = new OrderItem(storage.findItem("Wireless Mouse"),3);
+        OrderItem item4 = new OrderItem(storage.findItem("Wireless Mouse"),2);
 
         order1.addItem(item1);
         order1.addItem(item2);
@@ -42,6 +47,8 @@ public class Main {
             System.out.println(order);
             System.out.println("Total Price: " + order.getTotalPrice());
         }
+
+
 
     }
 }
