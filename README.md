@@ -31,3 +31,19 @@ To solve this problem we created PaymentStrategy interface.
 Each payment method has its own class that implements this interface, and now
 the order class can use any payment strategy without knowing how the payment is performed.
 
+```mermaid
+classDiagram
+    class PaymentStrategy {
+        <<interface>>
+        +pay(amount) void
+    }
+    class CashPayment {
+        +pay(amount) void
+    }
+    class CreditCardPayment {
+        +cardNumber string
+        +pay(amount) void
+    }
+    PaymentStrategy <|.. CashPayment
+    PaymentStrategy <|.. CreditCardPayment
+```
