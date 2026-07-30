@@ -44,8 +44,7 @@ else {
 The main code depends on order type, and thatcreates tightly coupling
 also adding new type will lead us to change the existing code.
 
-```
-mermaid
+```mermaid
 classDiagram
 
 class OrderFactory {
@@ -67,7 +66,6 @@ class Order {
 
 class NormalOrder
 class GiftOrder
-
 
 OrderFactory <|-- NormalFactory
 OrderFactory <|-- GiftFactory
