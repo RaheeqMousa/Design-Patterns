@@ -43,7 +43,7 @@ classDiagram
 
 ````
 ## Comparison with similar Design Patterns
-### Similar Design Pattern Comparison
+### Adapter vs. Strategy
 they are similar because both allow changing implementation without changing the client code.
 Adapter makes incompatible classes work together. While strategy offer different ways to perform the same operations.
 
