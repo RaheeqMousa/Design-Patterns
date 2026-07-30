@@ -1,6 +1,6 @@
 import java.util.ArrayList;
 
-public class Order {
+public abstract class Order {
     private ArrayList<OrderItem> items;
     private Customer customer;
     private int id;
@@ -84,6 +84,8 @@ public class Order {
     public void setStatus(OrderStatus status) {
         this.status = status;
     }
+
+    public abstract String getType();
 
     @Override
     public String toString() {
