@@ -16,4 +16,14 @@ In this system, when the Order status changes, both the Customer and the Deliver
 when order status is updated notifyObservers will be called which is in
 its purpose calls the update method for every registered observer
 
+## Comparison with similar Design Pattern
+### Observer vs. Strategy
+- observer notifies observer objects with something changes
+- strategy changes how an operation is executed (different behavior)
+
+### Observer vs. State
+- state changes the object's behavior based on the object's current state.
+- observer changes other objects by sending notifications.
+
+
 reference: Design Patterns Elements of Reusable Object Oriented Software Book
