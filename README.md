@@ -31,3 +31,9 @@ returns order object with these attributes.
 
 
 reference: Design Patterns Elements of Reusable Object-Oriented Software Book.
+
+## Comparison with similar design patterns
+- Builder vs. Abstract Factory
+  Builder builds one customized object. While Abstract Factory creates families of related objects.
+- Builder vs. Factory Method
+  Builder creates one complex object step-by-step. While Factory Method decides which object to create
