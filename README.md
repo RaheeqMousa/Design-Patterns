@@ -23,3 +23,12 @@ else if(status == PAID){
 }
 ```
 and as states are added, the order class becomes full of conditions and hard to maintain.
+
+## Comparison with similar Design Pattern
+### State vs. Strategy
+- state changes the object's behavior based on the object's current state.
+- strategy changes how an operation is executed (different behavior)
+
+### State vs. Observer
+- state changes the object's behavior based on the object's current state.
+- observer changes other objects by sending notifications.
