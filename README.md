@@ -1,5 +1,5 @@
 # Adapter Design Pattern
-Convert the interface of a class into another interface clients expect. Adapter lets
+Adapter is a structural design pattern that convert the interface of a class into another interface clients expect. Adapter lets
 classes work together that couldn't otherwise because of incompatible interfaces.
 
 ## Why we use it?
@@ -42,3 +42,8 @@ classDiagram
     PayPalAdapter --> PayPalAPI : uses
 
 ````
+## Comparison with similar Design Patterns
+### Similar Design Pattern Comparison
+they are similar because both allow changing implementation without changing the client code.
+Adapter makes incompatible classes work together. While strategy offer different ways to perform the same operations.
+
