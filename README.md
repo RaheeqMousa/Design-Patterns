@@ -43,3 +43,38 @@ else {
 ```
 The main code depends on order type, and thatcreates tightly coupling
 also adding new type will lead us to change the existing code.
+
+```
+mermaid
+classDiagram
+
+class OrderFactory {
+    <<abstract>>
+    +createOrder(Customer) Order
+}
+
+class NormalFactory {
+    +createOrder(Customer) Order
+}
+
+class GiftFactory {
+    +createOrder(Customer) Order
+}
+
+class Order {
+    <<abstract>>
+}
+
+class NormalOrder
+class GiftOrder
+
+
+OrderFactory <|-- NormalFactory
+OrderFactory <|-- GiftFactory
+
+Order <|-- NormalOrder
+Order <|-- GiftOrder
+
+NormalFactory --> NormalOrder
+GiftFactory --> GiftOrder
+```
