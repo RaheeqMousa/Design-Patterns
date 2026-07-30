@@ -44,3 +44,11 @@ classDiagram
     PaymentStrategy <|.. CashPayment
     PaymentStrategy <|.. CCPayment
 ```
+## Comparison with similar Design Pattern
+### Strategy vs. Observer
+- observer notifies observer objects with something changes
+- strategy changes how an operation is executed (different behavior)
+
+### Strategy vs. State
+- state changes the object's behavior based on the object's current state.
+- strategy chooses object's behavior.
