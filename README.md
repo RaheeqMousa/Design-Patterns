@@ -4,6 +4,7 @@ for creating families of related objects without specifying their concrete
 classes.
 
 ## Why we use it?
+Abstract Factory provides a way to create families of related objects while hiding their concrete classes from the client.
 
 ## In this system
 
