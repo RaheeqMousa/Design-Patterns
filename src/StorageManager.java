@@ -15,7 +15,7 @@ public class StorageManager {
         items=new ArrayList<>();
     }
 
-    public static StorageManager getInstance(){
+    public static synchronized StorageManager getInstance(){
         if(instance==null){
             instance=new StorageManager();
         }
@@ -47,8 +47,10 @@ public class StorageManager {
     public boolean incrementItemQuantity(int id,int q){
         for(int i=0;i<items.size();i++){
             Item currentItem=items.get(i);
-            if(items.get(i).getId()==id)
-                currentItem.setQuantity(currentItem.getQuantity()+q);
+            if(items.get(i).getId()==id) {
+                currentItem.setQuantity(currentItem.getQuantity() + q);
+                return true;
+            }
         }
         return false;
     }

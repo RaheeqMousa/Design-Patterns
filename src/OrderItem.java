@@ -6,7 +6,6 @@ public class OrderItem {
     private static int counter=0;
     private int id;
 
-
     public OrderItem() {
     }
 

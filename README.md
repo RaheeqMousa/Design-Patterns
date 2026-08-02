@@ -3,10 +3,23 @@ singleton defines an Instance operation that lets clients
 access its unique instance. Instance is a class operation,
 and it may be responsible for creating its own unique instance
 
-## What it the purpose?
+## What is the purpose?
 - Ensures a class has only one instance.
 -  Provides a single access point to that instance.
--  Centralized management of shared services or recources.
+-  Centralized access to shared services or resources.
+
+## Types of Singleton
+### Eager Singleton
+The instance of the singleton class is created once the class is loaded 
+even if it is not used, and this waste resources. 
+### Lazy Singleton
+The instance of the singleton class is created only when the
+getinstance() method is called, it saves resoucres, but it requires synchronization 
+to be thread-safe.<br>
+EX:
+``` 
+public static synchronized StorageManager getInstance(){ ... }
+```
 
 ## Comparison with similar design patterns
 -singleton vs. builder
