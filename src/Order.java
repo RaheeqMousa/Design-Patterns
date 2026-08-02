@@ -1,17 +1,22 @@
 import java.util.ArrayList;
 
-public class Order {
+//order is the subject because its state changes
+public class Order implements Subject{
     private ArrayList<OrderItem> items;
     private Customer customer;
     private int id;
     private static int counter=0;
     private OrderStatus status;
+    private ArrayList<Observer> observers; //contains everyone who wants to want to be notified
 
     public Order(Customer customer) {
         this.customer = customer;
         items=new ArrayList<>();
         this.id=++counter;
         this.status=OrderStatus.pending;
+        observers=new ArrayList<>();
+        addObserver(customer);
+        addObserver(new DeliveryService());
     }
 
     public void addItem(OrderItem orderItem){
@@ -83,6 +88,7 @@ public class Order {
 
     public void setStatus(OrderStatus status) {
         this.status = status;
+        notifyObservers("Your order #"+this.id+" state changed to "+status);
     }
 
     @Override
@@ -92,5 +98,22 @@ public class Order {
                 "status= "+status+
                 ", id=" + id +
                 '}';
+    }
+
+    @Override
+    public void addObserver(Observer observer) {
+        observers.add(observer);
+    }
+
+    @Override
+    public void removeObserver(Observer observer) {
+        observers.remove(observer);
+    }
+
+    @Override
+    public void notifyObservers(String msg) {
+        for(Observer obs:observers){
+            obs.update(msg);
+        }
     }
 }
