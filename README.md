@@ -24,6 +24,13 @@ else if(status == PAID){
 ```
 and as states are added, the order class becomes full of conditions and hard to maintain.
 
+## State design pattern
+- State interface: Defines the behavior that all states must implement.
+- Concrete states: Classes that implements the interface and define
+the specific behavior of the state.
+- Context Class: The object that behavior changes. It contains a reference
+to the current state.
+
 ## Comparison with similar Design Pattern
 ### State vs. Strategy
 - state changes the object's behavior based on the object's current state.
