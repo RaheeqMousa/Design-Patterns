@@ -34,14 +34,10 @@ public class Main {
         // Display customer information
         System.out.println(customer);
 
-        // Display customer orders
-        System.out.println("Customer Orders:");
-
-        for (Order order : customer.getOrders()) {
-            System.out.println("-------------------");
-            System.out.println(order);
-            System.out.println("Total Price: " + order.getTotalPrice());
-        }
+        System.out.println(order1.getStatus());
+        order1.pay();
+        System.out.println(order1.getStatus());
+        order1.pay();
 
     }
 }
