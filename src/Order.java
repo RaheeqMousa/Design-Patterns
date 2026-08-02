@@ -6,6 +6,7 @@ public class Order {
     private int id;
     private static int counter=0;
     private OrderStatus status;
+    private PaymentStrategy paymentStrategy;
 
     public Order(Customer customer) {
         this.customer = customer;
@@ -83,6 +84,19 @@ public class Order {
 
     public void setStatus(OrderStatus status) {
         this.status = status;
+    }
+
+    public PaymentStrategy getPaymentStrategy(){
+        return paymentStrategy;
+    }
+
+    public void setPaymentStrategy(PaymentStrategy strategy){
+        this.paymentStrategy=strategy;
+    }
+
+    public void checkout(){
+        double total=getTotalPrice();
+        paymentStrategy.pay(total);
     }
 
     @Override
