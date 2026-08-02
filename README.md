@@ -16,6 +16,11 @@ In this system, when the Order status changes, both the Customer and the Deliver
 when order status is updated notifyObservers will be called which is in
 its purpose calls the update method for every registered observer
 
+## Components of Observer Pattern
+- Subject: The object being observed that maintains observers and sends notifications when its state changes.
+- Observer Interface: Defines the update method that all observers must implement to receive notifications.
+- Concrete Observers: Classes that implement the Observer interface and define how they react to updates.
+
 ## Comparison with similar Design Pattern
 ### Observer vs. Strategy
 - observer notifies observer objects with something changes
