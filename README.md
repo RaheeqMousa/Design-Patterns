@@ -7,15 +7,18 @@ We use Strategy when a class has different possible behaviors that may change.
 ## In this system
 
 instead of writing all algorithms in one class, like below:
-``` java
+```
 class Order {
     public void pay(String type){
 
         if(type.equals("Cash")){
             // cash payment logic
         }
-        else if(type.equals("Credit Card")){
+        else if(type.equals("Card")){
             // card payment logic
+        }
+        else if(type.equals("PayPal")){
+            // paypal payment logic
         }
 
     }
@@ -37,12 +40,12 @@ classDiagram
     class CashPayment {
         +pay(amount) void
     }
-    class CCPayment {
+    class CreditCardPayment {
         +cardNumber string
         +pay(amount) void
     }
     PaymentStrategy <|.. CashPayment
-    PaymentStrategy <|.. CCPayment
+    PaymentStrategy <|.. CreditCardPayment
 ```
 
 ## Components of Strategy
